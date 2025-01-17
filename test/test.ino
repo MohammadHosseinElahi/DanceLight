@@ -2,24 +2,26 @@
 SoftwareSerial bluetooth(10, 11); // RX, TX
 
 #define ledPin 7
-#define ledPin1 1
+#define ledPin1 7
 #define ledPin2 2
 #define ledPin3 3
 
 String state = "";
 String part1, part2; 
-String plan_status;
+String plan_status = "on";
+String b = "";
+int i =0;
 int delay_value = 200;
-string plans[7] ={
-  {"HIGHT","HIGHT","HIGHT"},
-  {"HIGHT","LOW","LOW"},
-  {"LOW","HIGHT","LOW"},
-  {"LOW","LOW","HIGHT"},
-  {"HIGHT","HIGHT","LOW"},
-  {"LOW","HIGHT","HIGHT"},
-  {"HIGHT","LOW","HIGHT"},
-  {"LOW","LOW","LOW"}
-}
+int plans[8][3] ={
+  {1,1,1},
+  {1,0,0},
+  {0,1,0},
+  {0,0,1},
+  {1,1,0},
+  {0,1,1},
+  {1,0,1},
+  {0,0,0}
+};
 
 void setup() {
   pinMode(ledPin, OUTPUT);
@@ -32,20 +34,24 @@ void setup() {
 }
 
 void loop() {
+  plan();
   if (bluetooth.available()) {
     char c = bluetooth.read();
     if(c=='\n' || c==' '){
       Serial.println(state);
-
-      if (c_state();) {
+      c_state();
+      if (b == "t") {
+        Serial.println("hello1");
         if (part1 == "plan") {
-          plan_status = part2
+          Serial.println("hello2");
+          plan_status = part2;
         }
       }
 
       part1 = "";
       part2 = "";
       state = "";
+      b = "";
     }
       else{
       state += c;
@@ -62,18 +68,21 @@ void c_state() {
 
       Serial.println(part1);
       Serial.println(part2);
+      b = "t";  
     } else {
-        return 0;
+        b = "f";
     }
-    return 1;
 }
 
 void plan() {
   if (plan_status=="on"){
-    for (int i=0;i=7;i++)
-    digitalWrite(ledPin1,plans[i][0])
-    digitalWrite(ledPin2,plans[i][1])
-    digitalWrite(ledPin3,plans[i][2])
-    delay(delay_value)
+    Serial.println("hello");
+    for (i;i<8;i++){
+      digitalWrite(ledPin1,plans[i][0]);
+      digitalWrite(ledPin2,plans[i][1]);
+      digitalWrite(ledPin3,plans[i][2]);
+      delay(delay_value);     
+    }
+    i = 0;
   }
 }
