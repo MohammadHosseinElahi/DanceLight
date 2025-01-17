@@ -1,9 +1,24 @@
 #include <SoftwareSerial.h>
 SoftwareSerial bluetooth(10, 11); // RX, TX
 
-String state = "";
 #define ledPin 7
+#define ledPin1 1
+#define ledPin2 2
+#define ledPin3 3
+String state = "";
 String part1, part2; 
+String plan_status;
+int delay_value = 200;
+string plans[7] ={
+  {"HIGHT","HIGHT","HIGHT"},
+  {"HIGHT","LOW","LOW"},
+  {"LOW","HIGHT","LOW"},
+  {"LOW","LOW","HIGHT"},
+  {"HIGHT","HIGHT","LOW"},
+  {"LOW","HIGHT","HIGHT"},
+  {"HIGHT","LOW","HIGHT"},
+  {"LOW","LOW","LOW"}
+}
 
 void setup() {
   pinMode(ledPin, OUTPUT);
@@ -57,4 +72,13 @@ void c_state() {
 
     return 1;
 
+}
+void plan() {
+  if (plan_status=="on"){
+    for (int i=0;i=7;i++)
+    digitalWrite(ledPin1,plans[i][0])
+    digitalWrite(ledPin2,plans[i][1])
+    digitalWrite(ledPin3,plans[i][2])
+    delay(delay_value)
+  }
 }
