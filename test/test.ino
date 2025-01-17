@@ -1,5 +1,5 @@
 #include <SoftwareSerial.h>
-SoftwareSerial bluetooth(10, 11); // RX, TX
+SoftwareSerial bluetooth(10, 11);
 
 #define ledPin 7
 #define ledPin1 7
@@ -7,10 +7,11 @@ SoftwareSerial bluetooth(10, 11); // RX, TX
 #define ledPin3 3
 
 String state = "";
-String part1, part2; 
-String plan_status = "on";
+String part1 = "";
+String part2 = ""; 
+String plan_status = "";
 String b = "";
-int i =0;
+int i = 0;
 int delay_value = 200;
 int plans[8][3] ={
   {1,1,1},
@@ -38,10 +39,11 @@ void loop() {
   if (bluetooth.available()) {
     char c = bluetooth.read();
     if(c=='\n' || c==' '){
-      Serial.println(state);
       c_state();
+      Serial.println(b);
       if (b == "t") {
         Serial.println("hello1");
+        Serial.println(part1);
         if (part1 == "plan") {
           Serial.println("hello2");
           plan_status = part2;
@@ -63,8 +65,8 @@ void c_state() {
     int dotPosition = state.indexOf('='); 
 
     if (dotPosition != -1) { 
-      String part1 = state.substring(0, dotPosition);
-      String part2 = state.substring(dotPosition + 1);
+      part1 = state.substring(0, dotPosition);
+      part2 = state.substring(dotPosition + 1);
 
       Serial.println(part1);
       Serial.println(part2);
