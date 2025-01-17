@@ -5,6 +5,7 @@ SoftwareSerial bluetooth(10, 11); // RX, TX
 #define ledPin1 1
 #define ledPin2 2
 #define ledPin3 3
+
 String state = "";
 String part1, part2; 
 String plan_status;
@@ -22,42 +23,38 @@ string plans[7] ={
 
 void setup() {
   pinMode(ledPin, OUTPUT);
+  pinMode(ledPin1, OUTPUT);
+  pinMode(ledPin2, OUTPUT);
+  pinMode(ledPin3, OUTPUT);
   digitalWrite(ledPin, HIGH);
   Serial.begin(9600);
   bluetooth.begin(9600); 
 }
 
 void loop() {
-
   if (bluetooth.available()) {
     char c = bluetooth.read();
     if(c=='\n' || c==' '){
-      c_state();
       Serial.println(state);
-      if(state == "helo"){
-        digitalWrite(ledPin, HIGH);
-        Serial.println("1");
-    }
-      if(state == "helo3"){
-        digitalWrite(ledPin, LOW);
-        Serial.println("1");
-    }
+
+      if (c_state();) {
+        if (part1 == "plan") {
+          plan_status = part2
+        }
+      }
+
+      part1 = "";
+      part2 = "";
       state = "";
     }
-
       else{
       state += c;
     }
-
   }
 }
 
-
 void c_state() {
-
- 
     int dotPosition = state.indexOf('='); 
-
 
     if (dotPosition != -1) { 
       String part1 = state.substring(0, dotPosition);
@@ -65,14 +62,12 @@ void c_state() {
 
       Serial.println(part1);
       Serial.println(part2);
-
     } else {
         return 0;
     }
-
     return 1;
-
 }
+
 void plan() {
   if (plan_status=="on"){
     for (int i=0;i=7;i++)
