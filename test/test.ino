@@ -52,8 +52,11 @@ void loop() {
         }
         else if (part1 == "on" || part1 == "off") {
           of = part1;
-          led_of = part2;
+          led_of = part2.toInt();
           on_off();
+        }
+        else if (part1 == "delay") {
+          delay_value = part2.toInt();
         }
       }
 
