@@ -11,6 +11,8 @@ String part1 = "";
 String part2 = ""; 
 String plan_status = "";
 String b = "";
+int led_of;
+String of = "";
 int i = 0;
 int delay_value = 200;
 int plans[8][3] ={
@@ -47,6 +49,11 @@ void loop() {
         if (part1 == "plan") {
           Serial.println("hello2");
           plan_status = part2;
+        }
+        else if (part1 == "on" || part1 == "off") {
+          of = part1;
+          led_of = part2;
+          on_off();
         }
       }
 
@@ -86,5 +93,14 @@ void plan() {
       delay(delay_value);     
     }
     i = 0;
+  }
+}
+
+void on_off() {
+  if (of=="on") {
+    digitalWrite(led_of, 1)
+  }
+  else if (of="off") {
+    digitalWrite(led_of, 0)
   }
 }
