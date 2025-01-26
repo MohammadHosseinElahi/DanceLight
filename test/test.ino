@@ -38,8 +38,7 @@ void setup() {
 
 void loop() {
   plan();
-  read();
-  
+  read();  
 }
 
 void read() {
