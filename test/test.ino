@@ -38,6 +38,11 @@ void setup() {
 
 void loop() {
   plan();
+  read();
+  
+}
+
+void read() {
   if (bluetooth.available()) {
     char c = bluetooth.read();
     if(c=='\n' || c==' '){
@@ -53,10 +58,12 @@ void loop() {
         else if (part1 == "on" || part1 == "off") {
           of = part1;
           led_of = part2.toInt();
+          Serial.println("skldfj");
           on_off();
         }
         else if (part1 == "delay") {
           delay_value = part2.toInt();
+          Serial.println(delay_value);
         }
       }
 
@@ -70,7 +77,6 @@ void loop() {
     }
   }
 }
-
 void c_state() {
     int dotPosition = state.indexOf('='); 
 
@@ -94,6 +100,7 @@ void plan() {
       digitalWrite(ledPin2,plans[i][1]);
       digitalWrite(ledPin3,plans[i][2]);
       delay(delay_value);     
+      read();
     }
     i = 0;
   }
@@ -101,9 +108,9 @@ void plan() {
 
 void on_off() {
   if (of=="on") {
-    digitalWrite(led_of, 1)
+    digitalWrite(led_of, 1);
   }
   else if (of="off") {
-    digitalWrite(led_of, 0)
+    digitalWrite(led_of, 0);
   }
 }
