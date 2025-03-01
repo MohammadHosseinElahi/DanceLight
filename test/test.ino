@@ -124,6 +124,8 @@ void plan() {
     Serial.println(i);
   }
   else if (plan_status=="1"){
+    digitalWrite(ledPin2,0);
+    digitalWrite(ledPin3,0);
     Serial.println(plan_status);
     for (i;i<2;i++){
       digitalWrite(ledPin1, 0);
@@ -135,6 +137,8 @@ void plan() {
     Serial.println(i);
   }
   else if (plan_status=="2"){
+    digitalWrite(ledPin1,0);
+    digitalWrite(ledPin3,0);
     Serial.println(plan_status);
     for (i;i<2;i++){
       digitalWrite(ledPin2, 0);
@@ -146,6 +150,8 @@ void plan() {
     Serial.println(i);
   }
   else if (plan_status=="3"){
+    digitalWrite(ledPin1,0);
+    digitalWrite(ledPin2,0);
     Serial.println(plan_status);
     for (i;i<2;i++){
       digitalWrite(ledPin3, 0);
